@@ -47,5 +47,5 @@ def afficher_carte(carte): # Affiche la carte ainsi qu'une légende
         for symbole in cases:
             texte += '  ' + symbole
         print(texte)
-    print('Légende : . clairière | # rocher | T tour | M mine')
-    print('          S serre aux lucioles | V maison des Veilleurs | B baliste')
+    print('Légende : . champ | # rocher | H hôtel de ville  | M mine')
+    print('          S | V  | B ')
