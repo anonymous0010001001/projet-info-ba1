@@ -1,0 +1,29 @@
+[
+  {
+    "id": "eclaireurs",
+    "nom": "Gué des rôdeurs",
+    "defense": 60,
+    "butin": {
+      "or": 150,
+      "lueur": 90
+    },
+    "victoire": false
+  },
+  {
+    "id": "remparts",
+    "nom": "Redoute des brumes",
+    "defense": 200,
+    "butin": {
+      "or": 300,
+      "lueur": 170
+    },
+    "victoire": false
+  },
+  {
+    "id": "citadelle_noire",
+    "nom": "Sanctuaire du Seigneur du Voile",
+    "defense": 450,
+    "butin": {},
+    "victoire": true
+  }
+]

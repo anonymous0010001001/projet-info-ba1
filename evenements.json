@@ -1,0 +1,66 @@
+[
+  {
+    "id": "filon",
+    "nom": "Filon découvert",
+    "type": "positif",
+    "poids": 3,
+    "tour_min": 1,
+    "description": "Les mineurs trouvent une nouvelle veine aurifère.",
+    "effets": {
+      "or": 60
+    }
+  },
+  {
+    "id": "marchand",
+    "nom": "Nuée lumineuse",
+    "type": "positif",
+    "poids": 3,
+    "tour_min": 1,
+    "description": "Une nuée de lucioles apporte de la lueur aux serres.",
+    "effets": {
+      "lueur": 40
+    }
+  },
+  {
+    "id": "volontaires",
+    "nom": "Veilleurs volontaires",
+    "type": "positif",
+    "poids": 1,
+    "tour_min": 5,
+    "description": "Deux habitants rejoignent la garde de Valbrume.",
+    "effets": {
+      "soldats": 2
+    }
+  },
+  {
+    "id": "desertion",
+    "nom": "Fuite dans la brume",
+    "type": "negatif",
+    "poids": 2,
+    "tour_min": 3,
+    "description": "Des veilleurs quittent leur poste pendant la nuit.",
+    "effets": {
+      "soldats": -3
+    }
+  },
+  {
+    "id": "eboulement",
+    "nom": "Éboulis de la falaise",
+    "type": "negatif",
+    "poids": 2,
+    "tour_min": 2,
+    "description": "Un bloc de roche tombe sur un emplacement libre.",
+    "effets": {},
+    "special": "rocher"
+  },
+  {
+    "id": "raid",
+    "nom": "Assaut des rôdeurs",
+    "type": "negatif",
+    "poids": 4,
+    "tour_min": 4,
+    "description": "Des silhouettes du Voile attaquent la Tour du Conseil.",
+    "effets": {},
+    "special": "raid"
+  }
+]
