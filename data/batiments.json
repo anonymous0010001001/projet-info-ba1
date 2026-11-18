@@ -1,8 +1,8 @@
 [
   {
-    "id": "hdv",
-    "nom": "Tour du Conseil",
-    "symbole": "T",
+    "id": "hdm",
+    "nom": "Hôtel des monnaies",
+    "symbole": "H",
     "constructible": false,
     "cout": {
       "or": 120,
