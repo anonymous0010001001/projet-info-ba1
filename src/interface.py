@@ -52,7 +52,7 @@ def demander_seed():
 
 def confirmer(message):
     #renvoie True pour oui et False pour non, avec re-questionnement
-    while true :
+    while True :
         reponse=input(message +"(oui/non):").strip().lower()
         if reponse== "oui":
             return True
