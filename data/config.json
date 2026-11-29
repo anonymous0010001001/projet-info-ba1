@@ -6,18 +6,14 @@
   "hdv_ligne": 3,
   "lignes": 8,
   "nb_rochers": 8,
-  "nom_village": "Attack of Goblins,",
+  "nom_village": "Attaque des Goblins,",
   "prix_achat_lot": 25,
-  "prix_deblayage": 35,
+  "prix_rocher": 35,
   "prix_vente_lot": 10,
   "proba_evenement": 0.6,
   "pv_depart": 130,
   "remboursement_demolition": 40,
-  "ressources_depart": {
-    "or": 260,
-    "lueur": 180,
-    "soldats": 0
-  },
+  "ressources_depart": {"or": 260, "slime": 180, "soldats": 0},
   "soldats_par_niveau_caserne": 10,
   "tour_max": 30
 }

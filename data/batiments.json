@@ -1,13 +1,10 @@
 [
   {
-    "id": "hdm",
-    "nom": "Hôtel des monnaies",
-    "symbole": "H",
+    "id": "qg",
+    "nom": "Quartier général",
+    "symbole": "Q",
     "constructible": false,
-    "cout": {
-      "or": 120,
-      "lueur": 70
-    },
+    "cout": {"or": 120, "slime": 70},
     "production": {},
     "defense": 0,
     "bonus_pv": 50,
@@ -16,31 +13,23 @@
   },
   {
     "id": "mine",
-    "nom": "Mine des Hautes-Roches",
+    "nom": "Mine d'or",
     "symbole": "M",
     "constructible": true,
-    "cout": {
-      "or": 60
-    },
-    "production": {
-      "or": 25
-    },
+    "cout": {"or": 60},
+    "production": {"or": 25},
     "defense": 0,
     "bonus_pv": 0,
     "niveau_max": 3,
     "prerequis": {}
   },
   {
-    "id": "serre",
-    "nom": "Serre aux lucioles",
-    "symbole": "S",
+    "id": "atelier",
+    "nom": "Atelier d'alchimie",
+    "symbole": "A",
     "constructible": true,
-    "cout": {
-      "or": 50
-    },
-    "production": {
-      "lueur": 16
-    },
+    "cout": {"or": 50},
+    "production": {"slime": 16},
     "defense": 0,
     "bonus_pv": 0,
     "niveau_max": 3,
@@ -48,13 +37,10 @@
   },
   {
     "id": "caserne",
-    "nom": "Maison des Veilleurs",
-    "symbole": "V",
+    "nom": "Maison des Gobelins",
+    "symbole": "G",
     "constructible": true,
-    "cout": {
-      "or": 80,
-      "lueur": 50
-    },
+    "cout": {"or": 80, "slime": 50},
     "production": {},
     "defense": 0,
     "bonus_pv": 0,
@@ -62,19 +48,15 @@
     "prerequis": {}
   },
   {
-    "id": "baliste",
-    "nom": "Baliste du rempart",
-    "symbole": "B",
+    "id": "rempart",
+    "nom": "Rempart de pierre",
+    "symbole": "R",
     "constructible": true,
-    "cout": {
-      "or": 100
-    },
+    "cout": {"or": 100},
     "production": {},
     "defense": 11,
     "bonus_pv": 0,
     "niveau_max": 3,
-    "prerequis": {
-      "caserne": 1
-    }
+    "prerequis": {"caserne": 1}
   }
 ]

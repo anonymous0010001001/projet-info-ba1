@@ -1,27 +1,21 @@
 [
   {
-    "id": "eclaireurs",
-    "nom": "Gué des rôdeurs",
+    "id": "squelette",
+    "nom": "Camp des squelettes",
     "defense": 60,
-    "butin": {
-      "or": 150,
-      "lueur": 90
-    },
+    "butin": {"or": 150, "slime": 90},
     "victoire": false
   },
   {
-    "id": "remparts",
-    "nom": "Redoute des brumes",
+    "id": "sorcier",
+    "nom": "Tour des sorciers",
     "defense": 200,
-    "butin": {
-      "or": 300,
-      "lueur": 170
-    },
+    "butin": {"or": 300, "slime": 170},
     "victoire": false
   },
   {
-    "id": "citadelle_noire",
-    "nom": "Sanctuaire du Seigneur du Voile",
+    "id": "elfe",
+    "nom": "Clairière des elfes",
     "defense": 450,
     "butin": {},
     "victoire": true
