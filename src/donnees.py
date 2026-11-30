@@ -1,7 +1,7 @@
 import json
 import os
 
-DOSSIER_PROJET = os.path.dirname(os.path.abspath(__file__))
+DOSSIER_PROJET = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def chemin_data(nom): # Donne l'adresse d'un fichier .json rangé dans le sous-dossier /data du projet
     return os.path.join(DOSSIER_PROJET, 'data', nom)
