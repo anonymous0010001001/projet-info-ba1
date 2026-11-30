@@ -16,7 +16,7 @@ def nouveau_village(config, catalogue, seed=None):
     map[config['hdv_ligne']][config['hdv_colonne']] = hdv['symbole']
     carte.placer_rochers_aleatoire(map, config.get('rochers_initiaux', 8))
     return {
-        'nom' : 'La Vigie de Valbrume',
+        'nom' : 'Attaque des Goblins',
         'tour' : 1,
         'tour_max' : config.get('tour_max', 30),
         'seed' : seed,
@@ -37,54 +37,6 @@ def menu_construction(village, catalogue):
     y = int(input("Colonne :"))
     ok, message = batiments.construction(village, catalogue, bid, x, y)
     print(message)
-
-def menu_marche(village, config):
-    achat, vente = marche.prix_marche(village, config)
-    print(achat, vente)
-    choix = int(input("1. Acheter \n 2. Vendre"))
-    lot = int(input("Nombre de lot(s) ?"))
-    if choix == 1:
-        ok, message = marche.acheter_lueur(village, lot, config)
-        print(message)
-    elif choix == 2:
-        ok, message = marche.vendre_lueur(village, lot, config)
-        print(message)
-
-def menu_construction(village, catalogue):
-    # Présente les bâtiments et demande où construire.
-    for batiment in catalogue:
-        if batiment.get('constructible', True):
-            print(batiment['id'], batiment['nom'], ressources.texte_couts(batiment['cout']))
-    bid = input("ID du bâtiment à construire : ").strip()
-    if bid:
-        position = interface.demander_case(village['carte'])
-        if position is not None:
-            x, y = position
-            ok, message = batiments.construction(village, catalogue, bid, x, y)
-            interface.afficher_resultat(ok, message)
-
-
-def menu_marche(village, config):
-    achat, vente = marche.prix_marche(village, config)
-    print("Achat :", achat, "| Vente :", vente)
-    choix = interface.demander_entier("1. Acheter\n2. Vendre\nChoix : ", 1, 2)
-    if choix is None:
-        return
-    maximum = village['ressources']['slime'] // 10
-    if choix == 1:
-        maximum = village['ressources']['or'] // achat
-    if maximum < 1:
-        interface.afficher_resultat(False, "Ressources insuffisantes.")
-        return
-    lot = interface.demander_entier("Nombre de lot(s) ? ", 1, maximum)
-    if lot is None:
-        return
-    if choix == 1:
-        ok, message = marche.acheter_slime(village, lot, config)
-    else:
-        ok, message = marche.vendre_slime(village, lot, config)
-    interface.afficher_resultat(ok, message)
-
 
 def main():
     # Charge les données et propose de reprendre la sauvegarde.
