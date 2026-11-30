@@ -4,28 +4,25 @@ import batiments
 import ressources
 
 
-def capacite_armee(village, config):
-    #Calcule la limite de soldats selon le niveau de la caserne.
-    return (batiments.niveau_batiment(village, "caserne")*config["soldats_par_niveau_caserne"])
+def capacite(village, config): # Calcule la limite de soldats selon le niveau de la caserne.
+    return (batiments.niveau_max(village, "caserne")*config["soldats_par_niveau_caserne"])
 
-def former_soldats(village, config, nombre):
-    #Achète des soldats sans dépasser l'lueur ni la capacité.
+def former_soldats(village, config, nombre): # Achète des soldats sans dépasser l'lueur ni la capacité.
     if nombre < 1:
         return False, "Il faut demander au moins un soldat."
-    if capacite_armee(village, config) == 0:
+    if capacite(village, config) == 0:
         return False, "Construisez d’abord une caserne."
-    if village["ressources"]["soldats"] + nombre > capacite_armee(village, config):
+    if village["ressources"]["soldats"] + nombre > capacite(village, config):
         return False, "La caserne n’a pas assez de places."
 
-    prix = {"lueur": nombre * config["cout_soldat"]}
+    prix = {"slime": nombre * config["cout_soldat"]}
     if not ressources.payer_village(village, prix):
         return False, "Il manque de la lueur : " + ressources.texte_couts(prix)
     ressources.modifier_ressources(village, {"soldats": nombre})
     return True, str(nombre)+" Veilleurs entraînés."
 
 
-def entretien_soldats(village):
-    #Retire 1 lueur par Veilleur ; pénurie = départ des Veilleurs privés de lumière."""
+def entretien_soldats(village): # Retire 1 lueur par Veilleur ; pénurie = départ des Veilleurs privés de lumière."""
     soldats = village["ressources"]["soldats"]
     disponibles = village["ressources"]["lueur"]
     if soldats == 0:
@@ -38,14 +35,12 @@ def entretien_soldats(village):
     return "Entretien : -" str(soldats) +"lueur."
 
 
-def force_armee(village):
-    #Force sans le facteur de hasard : soldats × 10 × niveau caserne.
-    niveau = batiments.niveau_batiment(village, 'caserne')
+def force_armee(village): # Force sans le facteur de hasard : soldats × 10 × niveau caserne.
+    niveau = batiments.niveau_max(village, 'caserne')
     return village['ressources']['soldats'] * 10 * niveau
 
 
-def camps_disponibles(village, camps):
-    #Évite de proposer une attaque contre un camp déjà détruit.
+def camps_disponibles(village, camps): # Évite de proposer une attaque contre un camp déjà détruit.
     disponibles = []
     for camp in camps:
         if camp["id"] not in village['camps_vaincus']:
@@ -53,8 +48,7 @@ def camps_disponibles(village, camps):
     return disponibles
 
 
-def attaquer(village, camp):
-    #Tire le facteur combat, compare et applique pertes + éventuel butin.
+def attaquer(village, camp): # Tire le facteur combat, compare et applique pertes + éventuel butin.
     if camp['id'] in village['camps_vaincus']:
         return False, 'Ce camp a déjà été vaincu.'
     soldats = village['ressources']['soldats']

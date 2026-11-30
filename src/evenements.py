@@ -5,24 +5,21 @@ import carte
 import ressources
 
 
-def probabilite_negative(tour):
-    #Rend les événements négatifs plus probables avec le temps.
+def probabilite_negative(tour): # Rend les événements négatifs plus probables avec le temps.
     return min(0.75, 0.30 + 0.01 * (tour - 1))
 
 
-def gravite(tour):
-    #Multiplie les effets négatifs de 5 % par tour supplémentaire.
+def gravite(tour): # Multiplie les effets négatifs de 5 % par tour supplémentaire.
     return 1 + 0.05 * (tour - 1)
 
 
-def tirer_evenement(evenements, tour, probabilite):
-    #Tire un événement autorisé selon son type, tour minimal et poids.
+def tirer_evenement(evenements, tour, probabilite): # Tire un événement autorisé selon son type, tour minimal et poids.
     if random.random() >= probabilite:
         return None
-     if random.random() < probabilite_negative(tour):
-         genre= "negatif"
-     else:
-         genre= "positif"
+    elif random.random() < probabilite_negative(tour):
+         genre = "negatif"
+    else:
+         genre = "positif"
     event_possible = []
     for evenement in evenements:
         if evenement["type"] == genre and evenement["tour_min"] <= tour:
@@ -33,8 +30,7 @@ def tirer_evenement(evenements, tour, probabilite):
         return None
 
 
-def raid_ombre(village, definitions):
-    #Endommage la Tour du Conseil, en déduisant la défense des balistes.
+def raid_ombre(village, definitions): # Endommage la Tour du Conseil, en déduisant la défense des balistes.
     bruts = int(random.randint(15, 28) * gravite(village["tour"]))
     protection = batiments.defense_totale(village, definitions)
     degats = max(0, bruts - protection)
@@ -42,8 +38,7 @@ def raid_ombre(village, definitions):
     return "Raid ennemi : perte de " + str(degats) + " PV."
 
 
-def appliquer_evenement(village, evenement, definitions):
-    #Applique un effet spécial puis une liste de variations de stocks.
+def appliquer_evenement(village, evenement, definitions): # Applique un effet spécial puis une liste de variations de stocks.
 
     messages = ["ÉVÉNEMENT : " + evenement["nom"] + " - " + evenement["description"]]
     special = evenement.get("special", "")

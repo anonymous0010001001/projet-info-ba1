@@ -3,7 +3,7 @@ import ressources
 
 ID_HDV = 'hdv'
 
-def trouver_batiment(catalogue, bid): # Retourne le dictionnaire du batiment parmi le catalogue des batiments.
+def trouver_batiment(catalogue, bid): # Retourne le dictionnaire du batiment qui correspond à l'identifiant indiqué parmi le catalogue des batiments.
     for batiment in catalogue:
         if batiment.get('id') == bid:
             return batiment
@@ -55,12 +55,7 @@ def construction(village, catalogue, bid, x, y): # Vérifie si un bâtiment peut
     elif not ressources.payer_village(village['ressources'], batiment['cout']):
         message = "Ressources insuffisantes."
     else:
-        village['batiments'].append({
-            'id': bid,
-            'ligne': x,
-            'colonne': y,
-            'niveau': 1
-        })
+        village['batiments'].append({'id': bid, 'ligne': x, 'colonne': y, 'niveau': 1})
         ok = True
         message = f"{batiment['nom']} a été construit !"
     return ok, message

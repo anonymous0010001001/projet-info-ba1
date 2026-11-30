@@ -18,7 +18,7 @@
     "effets": {"slime": 40}
   },
   {
-    "id": "volontaires",
+    "id": "renfort",
     "nom": "Renforts",
     "type": "positif",
     "poids": 1,

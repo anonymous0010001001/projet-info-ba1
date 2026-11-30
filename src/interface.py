@@ -1,6 +1,5 @@
 
-def demander_entier(message,mini,maxi):
-    """redemande tant que l'entrée ne représente pas un entier autorisé"""
+def demander_entier(message,mini,maxi): # redemande tant que l'entrée ne représente pas un entier autorisé
     while True:
         saisie = input(message).strip()
         if saisi=="":
@@ -20,11 +19,11 @@ def demander_case(carte):
         saisie = input("case(ligne colonne,vide=annuler):").strip()
         if saisie=="":
             return None
-    parties = saisie.split(",") #transforme en liste de 2 caractères
+    parties = saisie.split(",")
     if len(parties)!= 2:
         print("écris deux nombres séparés par un espace.")
-        continue #il recommence la boucle en cas de mauvais input
-    if not (parties[0].isascii() and parties[0].isdigit()
+        continue
+    elif not (parties[0].isascii() and parties[0].isdigit()
         and parties[1].isascii()and parties[1].isdigit()):
         print("veuillez entré deux chiffres")
         continue
