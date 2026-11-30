@@ -1,0 +1,62 @@
+[
+  {
+    "id": "qg",
+    "nom": "Quartier général",
+    "symbole": "Q",
+    "constructible": false,
+    "cout": {"or": 120, "slime": 70},
+    "production": {},
+    "defense": 0,
+    "bonus_pv": 50,
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+  {
+    "id": "mine",
+    "nom": "Mine d'or",
+    "symbole": "M",
+    "constructible": true,
+    "cout": {"or": 60},
+    "production": {"or": 25},
+    "defense": 0,
+    "bonus_pv": 0,
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+  {
+    "id": "atelier",
+    "nom": "Atelier d'alchimie",
+    "symbole": "A",
+    "constructible": true,
+    "cout": {"or": 50},
+    "production": {"slime": 16},
+    "defense": 0,
+    "bonus_pv": 0,
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+  {
+    "id": "caserne",
+    "nom": "Maison des Gobelins",
+    "symbole": "G",
+    "constructible": true,
+    "cout": {"or": 80, "slime": 50},
+    "production": {},
+    "defense": 0,
+    "bonus_pv": 0,
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+  {
+    "id": "rempart",
+    "nom": "Rempart de pierre",
+    "symbole": "R",
+    "constructible": true,
+    "cout": {"or": 100},
+    "production": {},
+    "defense": 11,
+    "bonus_pv": 0,
+    "niveau_max": 3,
+    "prerequis": {"caserne": 1}
+  }
+]
