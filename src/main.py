@@ -5,7 +5,6 @@ import batiments
 import terrain
 import marche
 import donnees
-import combat
 import evenements
 import sauvegarde
 

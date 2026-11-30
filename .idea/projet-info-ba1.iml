@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="PYTHON_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
+      <excludeFolder url="file://$MODULE_DIR$/.venv" />
+      <excludeFolder url="file://$MODULE_DIR$/src/batiments.py" />
+      <excludeFolder url="file://$MODULE_DIR$/src/carte.py" />
+      <excludeFolder url="file://$MODULE_DIR$/src/donnees.py" />
+      <excludeFolder url="file://$MODULE_DIR$/src/main.py" />
+      <excludeFolder url="file://$MODULE_DIR$/src/marche.py" />
+      <excludeFolder url="file://$MODULE_DIR$/src/ressources.py" />
+      <excludeFolder url="file://$MODULE_DIR$/src/terrain.py" />
+    </content>
+    <orderEntry type="jdk" jdkName="~\PycharmProjects\projet-info-ba1\.venv" jdkType="Python SDK" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+  <component name="PyDocumentationSettings">
+    <option name="format" value="PLAIN" />
+  </component>
+</module>
