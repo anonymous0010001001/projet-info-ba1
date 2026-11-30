@@ -14,24 +14,19 @@ def demander_entier(message,mini,maxi): # redemande tant que l'entrée ne repré
         print("Entrée invalide : nombre entre", mini, "et", maxi, "(vide = annuler).")
 
 def demander_case(carte):
-    #Accepte deux entier séparer par un espace mais jamais avec une virgule
+    """Accepte deux entiers séparés par un espace, jamais « 3,7 »."""
     while True:
-        saisie = input("case(ligne colonne,vide=annuler):").strip()
-        if saisie=="":
+        saisie = input('Case (ligne colonne, vide = annuler) : ').strip()
+        if saisie == '':
             return None
-    parties = saisie.split(",")
-    if len(parties)!= 2:
-        print("écris deux nombres séparés par un espace.")
-        continue
-    elif not (parties[0].isascii() and parties[0].isdigit()
-        and parties[1].isascii()and parties[1].isdigit()):
-        print("veuillez entré deux chiffres")
-        continue
-    ligne = int(parties[0])
-    colonne = int(parties[1])
-    if 0<ligne<len(carte) and 0<colonne<len(carte[ligne]):
-        return (ligne,colonne)
-    print("position hors carte.")
+        parties = saisie.split()
+        if len(parties) == 2 and all(p.isascii() and p.isdigit() for p in parties):
+            ligne, colonne = int(parties[0]), int(parties[1])
+            if 0 <= ligne < len(carte) and 0 <= colonne < len(carte[ligne]):
+                return (ligne, colonne)
+            print('Position hors carte.')
+        else:
+            print('Format invalide. Écrivez par exemple : 3 7')
 
 def afficher_seed():
     import random

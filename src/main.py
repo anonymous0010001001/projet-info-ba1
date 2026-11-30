@@ -7,6 +7,8 @@ import marche
 import donnees
 import evenements
 import sauvegarde
+import interface
+
 
 def nouveau_village(config, catalogue, seed=None):
     if seed is not None:
