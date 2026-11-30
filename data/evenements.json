@@ -22,7 +22,7 @@
     "nom": "Renforts",
     "type": "positif",
     "poids": 1,
-    "tour_min": 5,
+    "tour_min": 3,
     "description": "Des gobelins ont rejoint ton armée.",
     "effets": {"soldats": 2}
   },

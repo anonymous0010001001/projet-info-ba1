@@ -29,7 +29,7 @@
     "symbole": "A",
     "constructible": true,
     "cout": {"or": 50},
-    "production": {"slime": 16},
+    "production": {"slime": 15},
     "defense": 0,
     "bonus_pv": 0,
     "niveau_max": 3,
@@ -54,7 +54,7 @@
     "constructible": true,
     "cout": {"or": 100},
     "production": {},
-    "defense": 11,
+    "defense": 10,
     "bonus_pv": 0,
     "niveau_max": 3,
     "prerequis": {"caserne": 1}

@@ -4,11 +4,10 @@ import batiments
 import ressources
 
 
-def capacite_armee(village, config):
-    #Calcule la limite de soldats selon le niveau de la caserne.
+def capacite(village, config): # Calcule la limite de soldats selon le niveau de la caserne.
     return (batiments.niveau_batiment(village, "caserne") * config["soldats_par_niveau_caserne"])
 
-def former_soldats(village, config, nombre):
+def former(village, config, nombre):
     #Achète des soldats sans dépasser le slime ni la capacité.
     if nombre < 1:
         return False, "Il faut demander au moins un gobelin."
