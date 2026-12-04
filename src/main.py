@@ -18,8 +18,8 @@ def nouveau_village(config, catalogue, seed=None):
         random.seed(seed)
     map = carte.creer_carte(config.get('lignes', 8), config.get('colonnes', 10))
     hdv = batiments.trouver_batiment(catalogue, batiments.ID_HDV)
-    ligne = config['hdv_ligne']
-    colonne = config['hdv_colonne']
+    ligne = config['qg_ligne']
+    colonne = config['qg_colonne']
     map[ligne][colonne] = hdv['symbole']
     carte.placer_rochers_aleatoire(map, config.get('nb_rochers', 8))
     return {
@@ -102,10 +102,10 @@ def main():
                 ok, message = batiments.ameliorer(village, catalogue, x, y)
                 interface.afficher_resultat(ok, message)
         elif choix == 3:
-            maximum = armee.capacite_armee(village, config) - village['ressources']['soldats']
+            maximum = armee.capacite(village, config) - village['ressources']['soldats']
             nombre = interface.demander_entier("Nombre de gobelins : ", 1, max(1, maximum))
             if nombre is not None:
-                ok, message = armee.former_soldats(village, config, nombre)
+                ok, message = armee.former(village, config, nombre)
                 interface.afficher_resultat(ok, message)
         elif choix == 4:
             disponibles = armee.camps_disponibles(village, camps)
@@ -128,7 +128,7 @@ def main():
         elif choix == 6:
             gain = batiments.produire(village, catalogue)
             print("Production :", ressources.texte_quantites(gain))
-            print(armee.entretien_soldats(village))
+            print(armee.entretien(village))
             evenement = evenements.tirer_evenement(
                 liste_evenements, village['tour'], config['proba_evenement']
             )

@@ -1,7 +1,7 @@
 {
   "colonnes": 10,
   "couleurs": false,
-  "cout_soldat": 10,
+  "cout_par_soldat": 10,
   "qg_colonne": 4,
   "qg_ligne": 3,
   "lignes": 8,
