@@ -25,13 +25,13 @@ def nouveau_village(config, catalogue, seed=None):
     return {
         'nom': config['nom_village'],
         'tour': 1,
-        'tour_max': config.get('tour_max', 30),
+        'tour_max': config['tour_max'],
         'seed': seed,
-        'ressources': dict(config.get('ressources_depart', {'or': 260, 'slime': 180, 'soldats': 0})),
-        'pv': config.get('pv_depart', 130),
-        'pv_max': config.get('pv_depart', 130),
+        'ressources': config['ressources_depart'],
+        'pv': config['pv_depart'],
+        'pv_max': config['pv_depart'],
         'carte': map,
-        'batiments': [{'id': batiments.ID_HDV, 'ligne': ligne, 'colonne': colonne, 'niveau': 1}],
+        'batiments': [{'id': batiments.ID_QG, 'ligne': ligne, 'colonne': colonne, 'niveau': 1}],
         'camps_vaincus': [],
         'soldats_par_niveau_caserne': config['soldats_par_niveau_caserne'],
     }

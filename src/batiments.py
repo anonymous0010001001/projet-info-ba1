@@ -1,38 +1,38 @@
 import carte
 import ressources
 
-ID_HDV = 'qg'
+ID_QG = 'qg'
 
-def trouver_batiment(catalogue, bid): # Retourne le dictionnaire du bâtiment parmi le catalogue des bâtiments.
-    for batiment in catalogue:
+def trouver_batiment(batiments, bid): # Retourne le dictionnaire du bâtiment choisi parmi la liste des bâtiments.
+    for batiment in batiments:
         if batiment.get('id') == bid:
             return batiment
     return None
 
-def batiment_valide(village, x, y): # Vérifie si un bâtiment est construit à des coordonnées (x, y) dans le village.
+def batiment_coordonnées(village, x, y): # Renvoi le bâtiment situé en (x, y) dans le village.
     for batiment in village['batiments']:
         if batiment['ligne'] == x and batiment['colonne'] == y:
             return batiment
     return None
 
-def niveau_batiment(village, bid):
+def niveau_batiment(village, bid): # Renvoi le niveau du bâtiment choisi.
     niveau = 0
     for batiment in village['batiments']:
         if batiment['id'] == bid:
             niveau = max(niveau, batiment['niveau'])
     return niveau
 
-def defense_totale(village, catalogue):
+def defense_totale(village, batiments): #
     defense = 0
     for batiment in village['batiments']:
-        definition = trouver_batiment(catalogue, batiment['id'])
-        if definition is not None:
+        b = trouver_batiment(batiments, batiment['id'])
+        if b is not None:
             defense += definition.get('defense', 0) * batiment['niveau']
     return defense
 
 def niveau_max(village): # Niveau maximal auquel un bâtiment peut être amélioré (= niveau du QG)
     for batiment in village['batiments']:
-        if batiment.get('id') == ID_HDV:
+        if batiment.get('id') == ID_QG:
             return batiment['niveau']
     return 1
 
@@ -125,19 +125,14 @@ def demolir(village, catalogue, config, x, y):
     ressources.modifier_ressources(village, remboursement)
     return True, "Bâtiment démoli. Remboursement : " + ressources.texte_quantites(remboursement)
 
-def produire(village, catalogue): # Applique les gains de chaque bâtiment au village.
-    gain = {}
-    for b in village.get('batiments', []):
-        batiment = trouver_batiment(catalogue, b['id'])
+def produire(village, batiments): # Applique les gains de chaque bâtiment au village.
+    production = {}
+    for b in village.get('batiments'):
+        batiment = trouver_batiment(batiments, b['id'])
         if batiment is None:
             continue
-        for ressource, montant in batiment.get('production', {}).items():
-            gain[ressource] = gain.get(ressource, 0) + montant * b['niveau']
-    ressources.modifier_ressources(village, gain)
-    return gain
-
-
-
-
-
+        for ressource, montant in batiment.get('production').items():
+            production[ressource] = production.get(ressource, 0) + montant * b['niveau']
+    ressources.modifier_ressources(village, production)
+    return production
 

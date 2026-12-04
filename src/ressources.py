@@ -4,7 +4,7 @@ def budget_village(village, cout): # Indique si un objet est dans le budget du v
             return False
     return True
 
-def payer_village(village, cout): # Paye une liste d'objets et soustrait leur prix au budget du village
+def payer(village, cout): # Paye une liste d'objets et soustrait leur prix au budget du village
     if not budget_village(village, cout):
         return False
     for nom, quantite in cout.items():
